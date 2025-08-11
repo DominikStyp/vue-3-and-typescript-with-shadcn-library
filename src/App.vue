@@ -1,11 +1,11 @@
 <template>
   <main class="mx-auto max-w-3xl p-6">
-    <ServiceFrequency :schedule-config="initialConfig" />
+    <ServiceFrequencyCard :schedule-config="initialConfig" />
   </main>
 </template>
 
 <script setup lang="ts">
-import ServiceFrequency from '@/components/ServiceFrequency.vue'
+import ServiceFrequencyCard from './components/ServiceFrequency/ServiceFrequencyCard.vue';
 
 // Demo initial config (can be '' or null to default to fortnightly)
 const initialConfig = JSON.stringify({
