@@ -1,7 +1,7 @@
 <template>
   <div class="space-y-3">
     <div class="flex items-center gap-3">
-      <Checkbox id="chk-windows" v-model:checked="enabledModel" />
+      <Checkbox id="chk-windows" v-model:model-value="enabledModel" />
       <Label for="chk-windows" class="cursor-pointer">
         <slot name="label">Specify time window(s)</slot>
       </Label>
@@ -12,18 +12,18 @@
         <div
           v-for="(tw, idx) in windowsModel"
           :key="idx"
-          class="flex flex-wrap items-center gap-2 rounded-lg border bg-background p-3"
+          class="flex flex-wrap items-center gap-2 rounded-lg border bg-background p-3 max-w-[25em]"
         >
           <div class="flex items-center gap-2">
-            <Label :for="`start-${idx}`" class="min-w-[3.5rem] text-xs text-muted-foreground">Start</Label>
+            <Label :for="`start-${idx}`" class="min-w-[1.5rem] text-xs text-muted-foreground">From</Label>
             <Input :id="`start-${idx}`" type="time" v-model="tw.start" class="w-28" />
           </div>
-          <span class="text-muted-foreground">—</span>
+
           <div class="flex items-center gap-2">
-            <Label :for="`end-${idx}`" class="min-w-[3.5rem] text-xs text-muted-foreground">End</Label>
+            <Label :for="`end-${idx}`" class="min-w-[1.0rem] text-xs text-muted-foreground">To</Label>
             <Input :id="`end-${idx}`" type="time" v-model="tw.end" class="w-28" />
           </div>
-          <Button variant="ghost" size="sm" class="ml-auto" @click="removeWindow(idx)">Remove</Button>
+          <Button variant="ghost" size="sm" class="ml-auto text-white bg-red-700 hover:bg-red-800" @click="removeWindow(idx)">Remove</Button>
         </div>
       </div>
 

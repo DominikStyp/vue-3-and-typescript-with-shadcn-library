@@ -1,7 +1,7 @@
 <template>
   <div class="space-y-3">
     <div class="flex items-center gap-3">
-      <Checkbox id="chk-exact" v-model:checked="enabledModel" />
+      <Checkbox id="chk-exact" v-model:model-value="enabledModel" />
       <Label for="chk-exact" class="cursor-pointer">
         <slot name="label">Set exact time</slot>
       </Label>

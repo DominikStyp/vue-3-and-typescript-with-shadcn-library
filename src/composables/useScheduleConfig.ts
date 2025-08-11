@@ -55,13 +55,21 @@ export function useScheduleConfig(initialJson?: string | null) {
     if (selectedFrequency.value !== 'custom') {
       return JSON.stringify({ frequency: selectedFrequency.value } satisfies ScheduleConfig, null, 2)
     }
+
     const custom: any = { days: [...daysSelected.value] }
+
     if (timeWindowsEnabled.value) {
       const cleaned = timeWindows.value.filter(t => t.start && t.end)
       if (cleaned.length) custom.timeWindows = cleaned
     }
+
     if (exactTimeEnabled.value && exactTime.value) custom.exactTime = exactTime.value
-    return JSON.stringify({ frequency: 'custom', custom } satisfies ScheduleConfig, null, 2)
+
+    const strigifiedSchedule = JSON.stringify({ frequency: 'custom', custom } satisfies ScheduleConfig, null, 2)
+
+    localStorage.setItem('scheduleConfig', strigifiedSchedule);
+
+    return strigifiedSchedule;
   })
 
   function toggleDay(key: string, checked: boolean) {

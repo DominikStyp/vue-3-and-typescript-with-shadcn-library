@@ -7,12 +7,15 @@
 <script setup lang="ts">
 import ServiceFrequencyCard from './components/ServiceFrequency/ServiceFrequencyCard.vue';
 
-// Demo initial config (can be '' or null to default to fortnightly)
-const initialConfig = JSON.stringify({
+const defaultConfig:string = JSON.stringify({
   frequency: 'custom',
   custom: {
     days: ['mon'],
     timeWindows: [{ start: '06:30', end: '07:30' }]
   }
-})
+});
+
+
+const initialConfig:string = localStorage.getItem('scheduleConfig') || defaultConfig;
+
 </script>
