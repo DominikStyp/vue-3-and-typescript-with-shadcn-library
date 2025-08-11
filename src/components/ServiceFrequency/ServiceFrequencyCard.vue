@@ -31,7 +31,6 @@ watch(() => props.scheduleConfig, applyConfig)
     :onAddWindow="addTimeWindow"
     :onRemoveWindow="removeTimeWindow"
     :onClearWindows="clearTimeWindows"
-
   />
 
    <div class="space-y-3"></div>
