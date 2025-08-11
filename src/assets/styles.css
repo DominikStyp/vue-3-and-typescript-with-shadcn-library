@@ -1,0 +1,33 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --radius: 0.75rem;
+}
+
+.card {
+  @apply rounded-2xl border bg-white shadow-sm;
+}
+.card-header { @apply p-6; }
+.card-content { @apply p-6 pt-0; }
+.card-title { @apply text-lg font-semibold; }
+.card-description { @apply text-sm text-gray-500; }
+
+.btn { @apply inline-flex items-center justify-center whitespace-nowrap rounded-2xl text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gray-400 disabled:pointer-events-none disabled:opacity-50 h-9 px-4; }
+.btn-secondary { @apply bg-gray-100 hover:bg-gray-200; }
+.btn-ghost { @apply hover:bg-gray-100; }
+
+.input {
+  @apply flex h-9 w-full rounded-2xl border border-gray-200 bg-white px-3 py-1 text-sm outline-none ring-0 focus:border-gray-400;
+}
+
+.checkbox {
+  @apply h-4 w-4 rounded border border-gray-300;
+}
+
+.badge { @apply inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-medium; }
+.badge-secondary { @apply border-gray-200 bg-gray-100 text-gray-700; }
+
+.separator { @apply h-px w-full bg-gray-200; }
+.label { @apply text-sm font-medium; }
