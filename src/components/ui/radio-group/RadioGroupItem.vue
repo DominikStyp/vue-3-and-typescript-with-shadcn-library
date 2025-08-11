@@ -1,19 +1,35 @@
-<template>
-  <input
-    :id="id"
-    type="radio"
-    :name="ctx?.name"
-    :value="value"
-    :checked="ctx?.value?.value === value"
-    class="h-4 w-4 rounded-full border border-gray-300"
-    @change="() => ctx?.setValue(value)"
-  />
-</template>
-
 <script setup lang="ts">
-import { inject } from 'vue'
-import { radioGroupKey } from './context'
+import type { RadioGroupItemProps } from "reka-ui"
+import type { HTMLAttributes } from "vue"
+import { reactiveOmit } from "@vueuse/core"
+import { Check } from "lucide-vue-next"
+import {
+  RadioGroupIndicator,
+  RadioGroupItem,
 
-const props = defineProps<{ id?: string; value: string }>()
-const ctx = inject(radioGroupKey, null)
+  useForwardProps,
+} from "reka-ui"
+import { cn } from "@/lib/utils"
+
+const props = defineProps<RadioGroupItemProps & { class?: HTMLAttributes["class"] }>()
+
+const delegatedProps = reactiveOmit(props, "class")
+
+const forwardedProps = useForwardProps(delegatedProps)
 </script>
+
+<template>
+  <RadioGroupItem
+    v-bind="forwardedProps"
+    :class="
+      cn(
+        'peer aspect-square h-4 w-4 rounded-full border border-primary text-primary shadow focus:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50',
+        props.class,
+      )
+    "
+  >
+    <RadioGroupIndicator class="flex items-center justify-center">
+      <Check class="h-3.5 w-3.5 text-primary" />
+    </RadioGroupIndicator>
+  </RadioGroupItem>
+</template>

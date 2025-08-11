@@ -1,6 +1,10 @@
 import { computed, ref, watch } from 'vue'
 import type { Frequency, TimeWindow, ScheduleConfig } from '@/types/schedule'
 
+// Composable to manage schedule configuration
+// It handles frequency selection, custom days, time windows, 
+// and exact time settings
+
 export function useScheduleConfig(initialJson?: string | null) {
   const selectedFrequency = ref<Frequency>('fortnightly')
   const daysSelected = ref<string[]>([])
@@ -13,10 +17,15 @@ export function useScheduleConfig(initialJson?: string | null) {
     if (!json) return
     try {
       const cfg = JSON.parse(json) as ScheduleConfig
+
       if (cfg.frequency) selectedFrequency.value = cfg.frequency
+
+      // if frequency is custom, we need to handle custom settings 
       if (cfg.frequency === 'custom') {
         const c = cfg.custom ?? { days: [] }
+
         daysSelected.value = Array.isArray(c.days) ? c.days : []
+
         if (Array.isArray(c.timeWindows) && c.timeWindows.length) {
           timeWindowsEnabled.value = true
           timeWindows.value = c.timeWindows.map(t => ({ start: t.start, end: t.end }))
@@ -24,6 +33,7 @@ export function useScheduleConfig(initialJson?: string | null) {
           timeWindowsEnabled.value = false
           timeWindows.value = []
         }
+
         if (typeof c.exactTime === 'string' && c.exactTime) {
           exactTimeEnabled.value = true
           exactTime.value = c.exactTime
@@ -32,6 +42,7 @@ export function useScheduleConfig(initialJson?: string | null) {
           exactTime.value = ''
         }
       }
+
     } catch {  }
   }
 
@@ -58,10 +69,18 @@ export function useScheduleConfig(initialJson?: string | null) {
       ? Array.from(new Set([...daysSelected.value, key]))
       : daysSelected.value.filter(k => k !== key)
   }
-  
-  function addTimeWindow() { timeWindows.value.push({ start: '', end: '' }) }
-  function removeTimeWindow(i: number) { timeWindows.value.splice(i, 1) }
-  function clearTimeWindows() { timeWindows.value = [] }
+
+  function addTimeWindow() { 
+    timeWindows.value.push({ start: '', end: '' }) 
+  }
+
+  function removeTimeWindow(i: number) {
+     timeWindows.value.splice(i, 1) 
+  }
+
+  function clearTimeWindows() {
+     timeWindows.value = [] 
+  }
 
   return {
     // state
@@ -71,6 +90,7 @@ export function useScheduleConfig(initialJson?: string | null) {
     // computed
     scheduleJson,
     // actions
-    applyConfig, toggleDay, addTimeWindow, removeTimeWindow, clearTimeWindows,
+    applyConfig, toggleDay, addTimeWindow, 
+    removeTimeWindow, clearTimeWindows,
   }
 }

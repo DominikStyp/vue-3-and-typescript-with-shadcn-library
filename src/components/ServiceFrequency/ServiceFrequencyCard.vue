@@ -35,6 +35,6 @@ watch(() => props.scheduleConfig, applyConfig)
 
    <div class="space-y-3"></div>
 
-<ScheduleJSONPreview :json="scheduleJson" />
+   <ScheduleJSONPreview :json="scheduleJson" />
 
 </template>
