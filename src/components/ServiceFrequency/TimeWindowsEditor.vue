@@ -23,13 +23,13 @@
             <Label :for="`end-${idx}`" class="min-w-[1.0rem] text-xs text-muted-foreground">To</Label>
             <Input :id="`end-${idx}`" type="time" v-model="tw.end" class="w-28" />
           </div>
-          <Button variant="ghost" size="sm" class="ml-auto text-white bg-red-700 hover:bg-red-800" @click="removeWindow(idx)">Remove</Button>
+          <Button variant="destructive" size="sm" class="ml-auto text-white bg-red-700 hover:bg-red-800" @click="removeWindow(idx)">Remove</Button>
         </div>
       </div>
 
       <div class="flex gap-2">
-        <Button variant="secondary" size="sm" @click="addWindow">Add time window</Button>
-        <Button variant="ghost" size="sm" v-if="windowsModel.length" @click="clearWindows">Clear all</Button>
+        <Button size="sm" class="text-white bg-green-700" @click="addWindow">Add time window</Button>
+        <Button variant="destructive" size="sm" class="text-white bg-red-700" v-if="windowsModel.length" @click="clearWindows">Clear all</Button>
       </div>
 
       <p class="text-xs text-muted-foreground">Examples: 06:30–07:30, 15:00–17:00</p>

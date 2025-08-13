@@ -8,7 +8,7 @@
 import ServiceFrequencyCard from './components/ServiceFrequency/ServiceFrequencyCard.vue';
 
 const defaultConfig:string = JSON.stringify({
-  frequency: 'custom',
+  frequency: 'fortnightly',
   custom: {
     days: ['mon'],
     timeWindows: [{ start: '06:30', end: '07:30' }]

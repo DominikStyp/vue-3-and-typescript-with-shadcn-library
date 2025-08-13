@@ -24,10 +24,12 @@ function toggle(key:string, checked:boolean) {
 </script>
 
 <template>
-  <div class="grid grid-cols-2 gap-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-7">
-    <div v-for="d in days" :key="d.key" class="flex items-center gap-3 rounded-lg border bg-background p-2 w-full min-w-0">
+  <Label class="text-sm font-medium">Select days of the week:</Label> 
+  
+  <div class="grid grid-cols-2 gap-2 sm:grid-cols-3 md:grid-cols-5 lg:grid-cols-5">
+    <div v-for="d in days" :key="d.key" class="flex items-center gap-3 rounded-lg border bg-background p-2 min-w-0">
       <Checkbox :id="`day-${d.key}`" :model-value="model.includes(d.key)" @update:model-value="(v:string|boolean) => toggle(d.key, v === true)" />
-      <Label :for="`day-${d.key}`" class="cursor-pointer flex-1 min-w-0 truncate">{{ d.label }}</Label>
+      <Label :for="`day-${d.key}`" class="cursor-pointer flex-1 min-w-0">{{ d.label }}</Label>
     </div>
   </div>
 </template>

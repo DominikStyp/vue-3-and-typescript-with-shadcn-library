@@ -4,20 +4,20 @@ import {
   SelectContent,
   SelectGroup,
   SelectItem,
-  SelectLabel,
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select'
 
-import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group'
 import { Label } from '@/components/ui/label'
+
 const model = defineModel<'weekly'|'fortnightly'|'every_4_weeks'|'none'|'custom'>({ required: true })
+
 </script>
 
 <template>
   <div class="space-y-2">
 
-    <Label class="text-sm font-medium">Choose the frequency:</Label>
+    <Label class="text-sm font-medium">Frequency:</Label>
      <Select v-model="model">
       <SelectTrigger>
         <SelectValue placeholder="Weekly" />
